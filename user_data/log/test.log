@@ -1,0 +1,30 @@
+2026-04-24 06:24:19,502 - /workspace/MyCode/recall_implicit_mf.py[line:226] - INFO: implicit mf 召回，mode: valid, factors: 64, epochs: 5, lr: 0.03, reg: 0.01, neg_num: 3, recall_num: 100
+2026-04-24 06:24:19,811 - /workspace/MyCode/recall_implicit_mf.py[line:238] - DEBUG: df_click shape: (1092623, 9)
+2026-04-24 06:24:19,811 - /workspace/MyCode/recall_implicit_mf.py[line:239] - DEBUG: df_query shape: (20000, 2)
+2026-04-24 06:24:19,816 - /workspace/MyCode/recall_implicit_mf.py[line:240] - DEBUG: df_click.head():
+   user_id  click_article_id  click_timestamp  click_environment  click_deviceGroup  click_os  click_country  click_region  click_referrer_type
+0        0             30760    1508211672520                  4                  1        17              1            25                    2
+1        0            157507    1508211702520                  4                  1        17              1            25                    2
+2        1            289197    1508211316889                  4                  1        17              1            25                    6
+3        1             63746    1508211346889                  4                  1        17              1            25                    6
+4        2             36162    1508211438695                  4                  3        20              1            25                    2
+2026-04-24 06:24:20,820 - /workspace/MyCode/recall_implicit_mf.py[line:243] - INFO: n_users=200000, n_items=30655, train_pairs=1092623
+2026-04-24 06:28:17,825 - /workspace/MyCode/recall_implicit_mf.py[line:264] - INFO: embedding 已保存: ../user_data/emb/offline/implicit_mf_emb.npz
+2026-04-24 06:47:14,799 - /workspace/MyCode/recall_implicit_mf.py[line:294] - INFO: 合并任务
+2026-04-24 06:47:15,090 - /workspace/MyCode/recall_implicit_mf.py[line:297] - DEBUG: df_data.head():
+   user_id  article_id  sim_score  label
+0        5      336223   3.473180      0
+1        5      336221   3.430997      0
+2        5      234698   3.412911      0
+3        5      331116   3.399801      0
+4        5      218028   3.397130      0
+2026-04-24 06:47:15,090 - /workspace/MyCode/recall_implicit_mf.py[line:300] - INFO: 计算召回指标
+2026-04-24 06:47:17,550 - /workspace/MyCode/recall_implicit_mf.py[line:316] - DEBUG: 
+implicit mf metrics: 
+hitrate@5=0.046300, mrr@5=0.019739, 
+hitrate@10=0.087250, mrr@10=0.025135, 
+hitrate@20=0.132900, mrr@20=0.028095, 
+hitrate@40=0.203900, mrr@40=0.030472, 
+hitrate@50=0.240150, mrr@50=0.031294
+
+2026-04-24 06:47:17,560 - /workspace/MyCode/recall_implicit_mf.py[line:331] - INFO: 召回结果已保存: ../user_data/data/offline/recall_implicit_mf.pkl

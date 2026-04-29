@@ -1,0 +1,14 @@
+2026-04-23 01:51:17,591 - /workspace/MyCode/rank_lgb.py[line:444] - INFO: lightgbm 精排开始, mode=online
+2026-04-23 01:51:18,248 - /workspace/MyCode/rank_lgb.py[line:451] - INFO: 读取 offline 特征成功: ../user_data/data/offline/feature.pkl, shape=(3903334, 33)
+2026-04-23 01:51:19,820 - /workspace/MyCode/rank_lgb.py[line:480] - INFO: 读取 online 特征成功: ../user_data/data/online/feature.pkl, shape=(9919256, 33)
+2026-04-23 01:51:22,985 - /workspace/MyCode/rank_lgb.py[line:385] - INFO: online 训练集 shape: (3903334, 33)
+2026-04-23 01:51:22,985 - /workspace/MyCode/rank_lgb.py[line:386] - INFO: online 预测集 shape: (9919256, 33)
+2026-04-23 01:51:23,427 - /workspace/MyCode/rank_lgb.py[line:146] - INFO: 未发现 object 列，无需拟合编码器
+2026-04-23 01:51:23,428 - /workspace/MyCode/rank_lgb.py[line:159] - INFO: 编码器已保存: ../user_data/model/offline/feature_encoders.pkl
+2026-04-23 01:51:24,063 - /workspace/MyCode/rank_lgb.py[line:179] - INFO: 开始加载并应用 object 编码器: ../user_data/model/offline/feature_encoders.pkl
+2026-04-23 01:51:24,072 - /workspace/MyCode/rank_lgb.py[line:212] - INFO: 特征列数: 29
+2026-04-23 01:51:24,072 - /workspace/MyCode/rank_lgb.py[line:213] - DEBUG: feature_names: ['article_id_cnt', 'category_id', 'created_at_ts', 'pred', 'score_binetwork', 'score_itemcf', 'score_w2v', 'user_click_article_w2w_sim_sum', 'user_click_count', 'user_click_datetime_hour_std', 'user_click_first_article_click_time', 'user_click_last_article_click_time', 'user_click_last_article_created_time', 'user_click_last_article_words_count', 'user_click_time_span', 'user_click_timestamp_created_at_ts_diff_mean', 'user_click_timestamp_created_at_ts_diff_std', 'user_clicked_article_itemcf_sim_sum', 'user_clicked_article_words_count_mean', 'user_id_category_id_cnt', 'user_id_click_article_created_at_ts_diff_mean', 'user_id_click_diff_mean', 'user_last_click_article_binetwork_sim', 'user_last_click_article_itemcf_sim', 'user_last_click_article_w2v_sim', 'user_last_click_created_at_ts_diff', 'user_last_click_timestamp_diff', 'user_last_click_words_count_diff', 'words_count']
+2026-04-23 02:39:03,937 - /workspace/MyCode/rank_lgb.py[line:418] - INFO: online 全量模型已保存: ../user_data/model/offline/lgb_online.pkl
+2026-04-23 02:58:20,133 - /workspace/MyCode/rank_lgb.py[line:427] - INFO: 线上预测明细已保存: ../user_data/data/online/lgb_pred.pkl
+2026-04-23 03:00:43,943 - /workspace/MyCode/rank_lgb.py[line:434] - INFO: 提交文件已保存: ../prediction_result/result.csv
+2026-04-23 03:00:43,993 - /workspace/MyCode/rank_lgb.py[line:493] - INFO: lightgbm 精排结束

@@ -1,0 +1,97 @@
+2026-04-23 01:45:29,556 - /workspace/MyCode/data.py[line:131] - INFO: 数据处理开始，mode: online
+2026-04-23 01:45:29,556 - /workspace/MyCode/data.py[line:136] - INFO: 读取训练集: ../tcdata/train_click_log.csv
+2026-04-23 01:45:29,986 - /workspace/MyCode/data.py[line:138] - DEBUG: df_train_click shape: (1112623, 9)
+2026-04-23 01:45:29,986 - /workspace/MyCode/data.py[line:147] - INFO: 读取测试集: ../tcdata/testA_click_log.csv
+2026-04-23 01:45:30,219 - /workspace/MyCode/data.py[line:149] - DEBUG: df_test_click shape: (518010, 9)
+2026-04-23 01:45:30,219 - /workspace/MyCode/data.py[line:108] - INFO: 开始构造线上数据集
+2026-04-23 01:45:31,103 - /workspace/MyCode/data.py[line:115] - DEBUG: df_query shape: (50000, 2), df_click shape: (1630633, 9)
+2026-04-23 01:45:31,107 - /workspace/MyCode/data.py[line:116] - DEBUG: df_query head:
+   user_id  click_article_id
+0   249999                -1
+1   249998                -1
+2   249997                -1
+3   249996                -1
+4   249995                -1
+2026-04-23 01:45:31,111 - /workspace/MyCode/data.py[line:117] - DEBUG: df_click head:
+   user_id  click_article_id  click_timestamp  click_environment  click_deviceGroup  click_os  click_country  click_region  click_referrer_type
+0        0             30760    1508211672520                  4                  1        17              1            25                    2
+1        0            157507    1508211702520                  4                  1        17              1            25                    2
+2        1            289197    1508211316889                  4                  1        17              1            25                    6
+3        1             63746    1508211346889                  4                  1        17              1            25                    6
+4        2             36162    1508211438695                  4                  3        20              1            25                    2
+2026-04-23 01:45:31,172 - /workspace/MyCode/data.py[line:123] - INFO: 线上数据集保存完成: ../user_data/data/online
+2026-04-23 01:45:31,173 - /workspace/MyCode/data.py[line:158] - INFO: 数据处理结束
+2026-04-23 01:45:31,647 - /workspace/MyCode/recall_itemcf.py[line:219] - INFO: itemcf 召回，mode: online, topk: 300, recent_k: 2, recall_num: 180
+2026-04-23 01:45:31,712 - /workspace/MyCode/recall_itemcf.py[line:230] - DEBUG: df_click shape: (1630633, 9)
+2026-04-23 01:45:31,712 - /workspace/MyCode/recall_itemcf.py[line:231] - DEBUG: df_query shape: (50000, 2)
+2026-04-23 01:45:31,718 - /workspace/MyCode/recall_itemcf.py[line:232] - DEBUG: df_click.head():
+   user_id  click_article_id  click_timestamp  click_environment  click_deviceGroup  click_os  click_country  click_region  click_referrer_type
+0        0             30760    1508211672520                  4                  1        17              1            25                    2
+1        0            157507    1508211702520                  4                  1        17              1            25                    2
+2        1            289197    1508211316889                  4                  1        17              1            25                    6
+3        1             63746    1508211346889                  4                  1        17              1            25                    6
+4        2             36162    1508211438695                  4                  3        20              1            25                    2
+2026-04-23 01:46:25,955 - /workspace/MyCode/recall_itemcf.py[line:265] - INFO: 合并任务
+2026-04-23 01:46:29,924 - /workspace/MyCode/recall_itemcf.py[line:268] - DEBUG: df_data.head():
+   user_id  article_id  sim_score  label
+0   200000      194935   0.094565    NaN
+1   200000      195645   0.059120    NaN
+2   200000      255153   0.047624    NaN
+3   200000      194421   0.044990    NaN
+4   200000       50573   0.044843    NaN
+2026-04-23 01:46:30,029 - /workspace/MyCode/recall_itemcf.py[line:306] - INFO: 召回结果已保存: ../user_data/data/online/recall_itemcf.pkl
+2026-04-23 01:46:31,650 - /workspace/MyCode/recall_binetwork.py[line:218] - INFO: binetwork 召回，mode: online, topk: 150, recent_k: 1, recall_num: 200
+2026-04-23 01:46:31,715 - /workspace/MyCode/recall_binetwork.py[line:229] - DEBUG: df_click shape: (1630633, 9)
+2026-04-23 01:46:31,716 - /workspace/MyCode/recall_binetwork.py[line:230] - DEBUG: df_query shape: (50000, 2)
+2026-04-23 01:46:31,721 - /workspace/MyCode/recall_binetwork.py[line:231] - DEBUG: df_click.head():
+   user_id  click_article_id  click_timestamp  click_environment  click_deviceGroup  click_os  click_country  click_region  click_referrer_type
+0        0             30760    1508211672520                  4                  1        17              1            25                    2
+1        0            157507    1508211702520                  4                  1        17              1            25                    2
+2        1            289197    1508211316889                  4                  1        17              1            25                    6
+3        1             63746    1508211346889                  4                  1        17              1            25                    6
+4        2             36162    1508211438695                  4                  3        20              1            25                    2
+2026-04-23 01:47:10,836 - /workspace/MyCode/recall_binetwork.py[line:264] - INFO: 合并任务
+2026-04-23 01:47:13,430 - /workspace/MyCode/recall_binetwork.py[line:267] - DEBUG: df_data.head():
+   user_id  article_id  sim_score  label
+0   200000      336221   3.751144    NaN
+1   200000      234698   3.240726    NaN
+2   200000      336220   2.088521    NaN
+3   200000      235616   2.021590    NaN
+4   200000       59681   1.943792    NaN
+2026-04-23 01:47:13,515 - /workspace/MyCode/recall_binetwork.py[line:305] - INFO: 召回结果已保存: ../user_data/data/online/recall_binetwork.pkl
+2026-04-23 01:47:15,020 - /workspace/MyCode/recall_w2v.py[line:109] - INFO: w2v 召回，mode: online, recent_k: 3, retrieve_method: hnsw, topk: 150, recall_num: 50, annoy_n_trees: 100, hnsw_m: 16, hnsw_ef_construction: 200, hnsw_ef_search: 100, vector_size: 16
+2026-04-23 01:47:15,085 - /workspace/MyCode/recall_w2v.py[line:383] - DEBUG: df_click shape: (1630633, 9)
+2026-04-23 01:47:15,091 - /workspace/MyCode/recall_w2v.py[line:384] - DEBUG:    user_id  click_article_id  click_timestamp  click_environment  click_deviceGroup  click_os  click_country  click_region  click_referrer_type
+0        0             30760    1508211672520                  4                  1        17              1            25                    2
+1        0            157507    1508211702520                  4                  1        17              1            25                    2
+2        1            289197    1508211316889                  4                  1        17              1            25                    6
+3        1             63746    1508211346889                  4                  1        17              1            25                    6
+4        2             36162    1508211438695                  4                  3        20              1            25                    2
+2026-04-23 01:47:31,914 - /workspace/MyCode/recall_w2v.py[line:398] - INFO: 开始构建索引，retrieve_method=hnsw
+2026-04-23 01:47:55,389 - /workspace/MyCode/recall_w2v.py[line:441] - INFO: 合并任务
+2026-04-23 01:47:56,427 - /workspace/MyCode/recall_w2v.py[line:461] - DEBUG: df_data.head:    user_id  article_id  sim_score  label
+0   200000      114661   1.878840    NaN
+1   200000      303391   1.856725    NaN
+2   200000      141418   1.848669    NaN
+3   200000      332297   1.844905    NaN
+4   200000       32578   1.837193    NaN
+2026-04-23 01:47:57,260 - /workspace/MyCode/recall.py[line:299] - INFO: 融合召回开始，mode=online, channels=['w2v', 'itemcf', 'binetwork'], weights={'w2v': 0.1, 'itemcf': 1.6, 'binetwork': 2.0}, norm_method=zscore, recall_num=200, fill_missing_score=0.0
+2026-04-23 01:47:57,744 - /workspace/MyCode/recall.py[line:204] - INFO: 加载通道 w2v: shape=(2500000, 7), weight=0.1, norm_method=zscore
+2026-04-23 01:47:59,489 - /workspace/MyCode/recall.py[line:204] - INFO: 加载通道 itemcf: shape=(8897139, 7), weight=1.6, norm_method=zscore
+2026-04-23 01:48:01,132 - /workspace/MyCode/recall.py[line:204] - INFO: 加载通道 binetwork: shape=(7290007, 7), weight=2.0, norm_method=zscore
+2026-04-23 01:48:39,949 - /workspace/MyCode/recall.py[line:324] - DEBUG: df_data shape: (9919256, 7)
+2026-04-23 01:48:39,955 - /workspace/MyCode/recall.py[line:325] - DEBUG: df_data.head():
+   user_id  article_id  label      pred  score_w2v  score_itemcf  score_binetwork
+0   200000      194935    NaN  3.290260   0.000000      0.999205         0.845766
+1   200000      195087    NaN  3.031900   0.000000      0.943234         0.761363
+2   200000      195645    NaN  2.723878   0.393548      0.983089         0.555791
+3   200000       59681    NaN  2.689589   0.000000      0.514107         0.933509
+4   200000      336221    NaN  2.629932   0.000000      0.395875         0.998266
+2026-04-23 01:48:40,166 - /workspace/MyCode/recall.py[line:335] - INFO: 融合召回结果已保存: ../user_data/data/online/recall_fusion.pkl
+2026-04-23 01:48:40,681 - /workspace/MyCode/rank_feature.py[line:718] - INFO: 排序特征 mode:online
+2026-04-23 01:48:42,853 - /workspace/MyCode/rank_feature.py[line:270] - DEBUG: df_feature.shape:(9919256, 11)
+2026-04-23 01:49:14,169 - /workspace/MyCode/rank_feature.py[line:566] - INFO: 启用sim channels:{'itemcf', 'w2v', 'binetwork'}
+2026-04-23 01:49:39,802 - /workspace/MyCode/rank_feature.py[line:603] - INFO: itemcf特征完成
+2026-04-23 01:49:54,500 - /workspace/MyCode/rank_feature.py[line:626] - INFO: binetwork特征完成
+2026-04-23 01:50:52,017 - /workspace/MyCode/rank_feature.py[line:696] - INFO: w2v特征完成
+2026-04-23 01:50:53,011 - /workspace/MyCode/rank_feature.py[line:781] - INFO: 特征文件已保存:../user_data/data/online/feature.pkl

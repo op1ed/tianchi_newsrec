@@ -1,5 +1,26 @@
-.vscode
-*/__pycache__
-tcdata
-user_data
-prediction_result
+# 默认忽略所有
+*
+
+# 保留 .gitignore 自身
+!.gitignore
+
+# 保留 requirements.txt
+!requirements.txt
+
+# 保留 MyCode 文件夹
+!MyCode/
+!MyCode/**
+
+# 忽略 MyCode 里的缓存
+MyCode/__pycache__/
+MyCode/**/__pycache__/
+MyCode/**/*.pyc
+
+# 保留 prediction_result 文件夹
+!prediction_result/
+!prediction_result/**
+
+# 保留 user_data/log 文件夹
+!user_data/
+!user_data/log/
+!user_data/log/**

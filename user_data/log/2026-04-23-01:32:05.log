@@ -1,0 +1,53 @@
+2026-04-23 01:32:07,396 - /workspace/MyCode/rank_lgb.py[line:444] - INFO: lightgbm 精排开始, mode=valid
+2026-04-23 01:32:08,162 - /workspace/MyCode/rank_lgb.py[line:451] - INFO: 读取 offline 特征成功: ../user_data/data/offline/feature.pkl, shape=(3903334, 33)
+2026-04-23 01:32:08,163 - /workspace/MyCode/rank_lgb.py[line:462] - INFO: 读取 offline query 成功: ../user_data/data/offline/query.pkl, shape=(20000, 2)
+2026-04-23 01:32:09,484 - /workspace/MyCode/rank_lgb.py[line:146] - INFO: 未发现 object 列，无需拟合编码器
+2026-04-23 01:32:09,484 - /workspace/MyCode/rank_lgb.py[line:159] - INFO: 编码器已保存: ../user_data/model/offline/feature_encoders.pkl
+2026-04-23 01:32:09,490 - /workspace/MyCode/rank_lgb.py[line:212] - INFO: 特征列数: 29
+2026-04-23 01:32:09,490 - /workspace/MyCode/rank_lgb.py[line:213] - DEBUG: feature_names: ['article_id_cnt', 'category_id', 'created_at_ts', 'pred', 'score_binetwork', 'score_itemcf', 'score_w2v', 'user_click_article_w2w_sim_sum', 'user_click_count', 'user_click_datetime_hour_std', 'user_click_first_article_click_time', 'user_click_last_article_click_time', 'user_click_last_article_created_time', 'user_click_last_article_words_count', 'user_click_time_span', 'user_click_timestamp_created_at_ts_diff_mean', 'user_click_timestamp_created_at_ts_diff_std', 'user_clicked_article_itemcf_sim_sum', 'user_clicked_article_words_count_mean', 'user_id_category_id_cnt', 'user_id_click_article_created_at_ts_diff_mean', 'user_id_click_diff_mean', 'user_last_click_article_binetwork_sim', 'user_last_click_article_itemcf_sim', 'user_last_click_article_w2v_sim', 'user_last_click_created_at_ts_diff', 'user_last_click_timestamp_diff', 'user_last_click_words_count_diff', 'words_count']
+2026-04-23 01:32:09,955 - /workspace/MyCode/rank_lgb.py[line:295] - INFO: 开始训练 Fold 1/5
+2026-04-23 01:34:20,179 - /workspace/MyCode/rank_lgb.py[line:295] - INFO: 开始训练 Fold 2/5
+2026-04-23 01:36:07,933 - /workspace/MyCode/rank_lgb.py[line:295] - INFO: 开始训练 Fold 3/5
+2026-04-23 01:38:10,421 - /workspace/MyCode/rank_lgb.py[line:295] - INFO: 开始训练 Fold 4/5
+2026-04-23 01:41:32,424 - /workspace/MyCode/rank_lgb.py[line:295] - INFO: 开始训练 Fold 5/5
+2026-04-23 01:44:36,462 - /workspace/MyCode/rank_lgb.py[line:342] - INFO: OOF 结果已保存: ../user_data/data/offline/lgb_oof.pkl
+2026-04-23 01:44:36,471 - /workspace/MyCode/rank_lgb.py[line:356] - INFO: 特征重要性已保存: ../user_data/data/offline/lgb_importance.csv
+2026-04-23 01:44:36,475 - /workspace/MyCode/rank_lgb.py[line:357] - DEBUG: top importance:
+                                     feature_name     importance
+0                                            pred  322027.778775
+1                  user_last_click_timestamp_diff  102871.626614
+2                                    score_itemcf  101287.987969
+3                 user_last_click_article_w2v_sim   59525.383960
+4                                  article_id_cnt   24640.354790
+5                                 score_binetwork   24336.267220
+6             user_clicked_article_itemcf_sim_sum   17407.293843
+7              user_last_click_created_at_ts_diff   16665.408144
+8           user_last_click_article_binetwork_sim   15192.010027
+9    user_click_timestamp_created_at_ts_diff_mean   12667.565937
+10             user_last_click_article_itemcf_sim   12235.932863
+11                                    words_count   10574.425750
+12                                    category_id   10093.933025
+13               user_last_click_words_count_diff    9167.933748
+14             user_click_last_article_click_time    8808.461790
+15                 user_click_article_w2w_sim_sum    8765.567080
+16          user_clicked_article_words_count_mean    8734.191037
+17    user_click_timestamp_created_at_ts_diff_std    8584.332083
+18            user_click_first_article_click_time    7979.883023
+19                                  created_at_ts    7686.334766
+20            user_click_last_article_words_count    7124.931648
+21  user_id_click_article_created_at_ts_diff_mean    6680.823936
+22                   user_click_datetime_hour_std    6475.454954
+23                        user_id_click_diff_mean    6291.162161
+24                        user_id_category_id_cnt    5433.630533
+25           user_click_last_article_created_time    5268.775240
+26                                      score_w2v    5007.111753
+27                           user_click_time_span    4223.637636
+28                               user_click_count    2455.178312
+2026-04-23 01:44:41,306 - /workspace/MyCode/rank_lgb.py[line:251] - INFO: 
+lightgbm valid metrics:
+hitrate@5=0.459450, mrr@5=0.277418
+hitrate@10=0.593950, mrr@10=0.295551
+hitrate@20=0.707600, mrr@20=0.303621
+hitrate@40=0.778900, mrr@40=0.306229
+hitrate@50=0.792550, mrr@50=0.306534
+2026-04-23 01:44:41,310 - /workspace/MyCode/rank_lgb.py[line:493] - INFO: lightgbm 精排结束

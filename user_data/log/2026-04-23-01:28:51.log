@@ -1,0 +1,133 @@
+2026-04-23 01:28:53,298 - /workspace/MyCode/data.py[line:131] - INFO: 数据处理开始，mode: valid
+2026-04-23 01:28:53,298 - /workspace/MyCode/data.py[line:136] - INFO: 读取训练集: ../tcdata/train_click_log.csv
+2026-04-23 01:28:54,038 - /workspace/MyCode/data.py[line:138] - DEBUG: df_train_click shape: (1112623, 9)
+2026-04-23 01:28:54,038 - /workspace/MyCode/data.py[line:51] - INFO: 开始构造线下数据集
+2026-04-23 01:28:54,485 - /workspace/MyCode/data.py[line:62] - DEBUG: eligible_users num: 200000
+2026-04-23 01:28:54,495 - /workspace/MyCode/data.py[line:67] - DEBUG: val_users num: 20000
+2026-04-23 01:29:11,558 - /workspace/MyCode/data.py[line:91] - DEBUG: df_query shape: (20000, 2), df_click shape: (1092623, 9)
+2026-04-23 01:29:11,563 - /workspace/MyCode/data.py[line:92] - DEBUG: df_query head:
+   user_id  click_article_id
+0        5            234481
+1       30            209122
+2       64            277107
+3       66            156279
+4       70            235105
+2026-04-23 01:29:11,568 - /workspace/MyCode/data.py[line:93] - DEBUG: df_click head:
+   user_id  click_article_id  click_timestamp  click_environment  click_deviceGroup  click_os  click_country  click_region  click_referrer_type
+0        0             30760    1508211672520                  4                  1        17              1            25                    2
+1        0            157507    1508211702520                  4                  1        17              1            25                    2
+2        1            289197    1508211316889                  4                  1        17              1            25                    6
+3        1             63746    1508211346889                  4                  1        17              1            25                    6
+4        2             36162    1508211438695                  4                  3        20              1            25                    2
+2026-04-23 01:29:11,596 - /workspace/MyCode/data.py[line:99] - INFO: 线下数据集保存完成: ../user_data/data/offline
+2026-04-23 01:29:11,930 - /workspace/MyCode/data.py[line:158] - INFO: 数据处理结束
+2026-04-23 01:29:12,446 - /workspace/MyCode/recall_itemcf.py[line:219] - INFO: itemcf 召回，mode: valid, topk: 300, recent_k: 2, recall_num: 180
+2026-04-23 01:29:12,497 - /workspace/MyCode/recall_itemcf.py[line:230] - DEBUG: df_click shape: (1092623, 9)
+2026-04-23 01:29:12,497 - /workspace/MyCode/recall_itemcf.py[line:231] - DEBUG: df_query shape: (20000, 2)
+2026-04-23 01:29:12,503 - /workspace/MyCode/recall_itemcf.py[line:232] - DEBUG: df_click.head():
+   user_id  click_article_id  click_timestamp  click_environment  click_deviceGroup  click_os  click_country  click_region  click_referrer_type
+0        0             30760    1508211672520                  4                  1        17              1            25                    2
+1        0            157507    1508211702520                  4                  1        17              1            25                    2
+2        1            289197    1508211316889                  4                  1        17              1            25                    6
+3        1             63746    1508211346889                  4                  1        17              1            25                    6
+4        2             36162    1508211438695                  4                  3        20              1            25                    2
+2026-04-23 01:29:36,919 - /workspace/MyCode/recall_itemcf.py[line:265] - INFO: 合并任务
+2026-04-23 01:29:37,913 - /workspace/MyCode/recall_itemcf.py[line:268] - DEBUG: df_data.head():
+   user_id  article_id  sim_score  label
+0        5      156279   0.091975      0
+1        5      211455   0.076194      0
+2        5      211401   0.075779      0
+3        5      224730   0.060947      0
+4        5       50644   0.057867      0
+2026-04-23 01:29:37,913 - /workspace/MyCode/recall_itemcf.py[line:271] - INFO: 计算召回指标
+2026-04-23 01:29:43,066 - /workspace/MyCode/recall_itemcf.py[line:287] - DEBUG: 
+itemcf metrics: 
+hitrate@5=0.355800, mrr@5=0.211471, 
+hitrate@10=0.482200, mrr@10=0.228286, 
+hitrate@20=0.592850, mrr@20=0.236004, 
+hitrate@40=0.680900, mrr@40=0.239171, 
+hitrate@50=0.703500, mrr@50=0.239672
+
+2026-04-23 01:29:43,110 - /workspace/MyCode/recall_itemcf.py[line:306] - INFO: 召回结果已保存: ../user_data/data/offline/recall_itemcf.pkl
+2026-04-23 01:29:44,141 - /workspace/MyCode/recall_binetwork.py[line:218] - INFO: binetwork 召回，mode: valid, topk: 150, recent_k: 1, recall_num: 200
+2026-04-23 01:29:44,186 - /workspace/MyCode/recall_binetwork.py[line:229] - DEBUG: df_click shape: (1092623, 9)
+2026-04-23 01:29:44,186 - /workspace/MyCode/recall_binetwork.py[line:230] - DEBUG: df_query shape: (20000, 2)
+2026-04-23 01:29:44,192 - /workspace/MyCode/recall_binetwork.py[line:231] - DEBUG: df_click.head():
+   user_id  click_article_id  click_timestamp  click_environment  click_deviceGroup  click_os  click_country  click_region  click_referrer_type
+0        0             30760    1508211672520                  4                  1        17              1            25                    2
+1        0            157507    1508211702520                  4                  1        17              1            25                    2
+2        1            289197    1508211316889                  4                  1        17              1            25                    6
+3        1             63746    1508211346889                  4                  1        17              1            25                    6
+4        2             36162    1508211438695                  4                  3        20              1            25                    2
+2026-04-23 01:30:03,234 - /workspace/MyCode/recall_binetwork.py[line:264] - INFO: 合并任务
+2026-04-23 01:30:03,904 - /workspace/MyCode/recall_binetwork.py[line:267] - DEBUG: df_data.head():
+   user_id  article_id  sim_score  label
+0        5       50644  10.115172      0
+1        5       36162   9.317785      0
+2        5      156279   6.694764      0
+3        5      211455   5.073963      0
+4        5      224730   4.442096      0
+2026-04-23 01:30:03,904 - /workspace/MyCode/recall_binetwork.py[line:270] - INFO: 计算召回指标
+2026-04-23 01:30:08,714 - /workspace/MyCode/recall_binetwork.py[line:286] - DEBUG: 
+binetwork metrics: 
+hitrate@5=0.377850, mrr@5=0.227698, 
+hitrate@10=0.468750, mrr@10=0.240001, 
+hitrate@20=0.546950, mrr@20=0.245452, 
+hitrate@40=0.623100, mrr@40=0.248169, 
+hitrate@50=0.645550, mrr@50=0.248667
+
+2026-04-23 01:30:08,750 - /workspace/MyCode/recall_binetwork.py[line:305] - INFO: 召回结果已保存: ../user_data/data/offline/recall_binetwork.pkl
+2026-04-23 01:30:11,662 - /workspace/MyCode/recall_w2v.py[line:109] - INFO: w2v 召回，mode: valid, recent_k: 3, retrieve_method: hnsw, topk: 150, recall_num: 50, annoy_n_trees: 100, hnsw_m: 16, hnsw_ef_construction: 200, hnsw_ef_search: 100, vector_size: 16
+2026-04-23 01:30:11,713 - /workspace/MyCode/recall_w2v.py[line:383] - DEBUG: df_click shape: (1092623, 9)
+2026-04-23 01:30:11,719 - /workspace/MyCode/recall_w2v.py[line:384] - DEBUG:    user_id  click_article_id  click_timestamp  click_environment  click_deviceGroup  click_os  click_country  click_region  click_referrer_type
+0        0             30760    1508211672520                  4                  1        17              1            25                    2
+1        0            157507    1508211702520                  4                  1        17              1            25                    2
+2        1            289197    1508211316889                  4                  1        17              1            25                    6
+3        1             63746    1508211346889                  4                  1        17              1            25                    6
+4        2             36162    1508211438695                  4                  3        20              1            25                    2
+2026-04-23 01:30:23,757 - /workspace/MyCode/recall_w2v.py[line:398] - INFO: 开始构建索引，retrieve_method=hnsw
+2026-04-23 01:30:35,568 - /workspace/MyCode/recall_w2v.py[line:441] - INFO: 合并任务
+2026-04-23 01:30:35,891 - /workspace/MyCode/recall_w2v.py[line:461] - DEBUG: df_data.head:    user_id  article_id  sim_score  label
+0        5      224730   0.944563      0
+1        5       36162   0.939844      0
+2        5       50644   0.931490      0
+3        5       30760   0.930498      0
+4        5       70758   0.929670      0
+2026-04-23 01:30:35,891 - /workspace/MyCode/recall_w2v.py[line:464] - INFO: 计算召回指标
+2026-04-23 01:30:40,366 - /workspace/MyCode/recall_w2v.py[line:473] - DEBUG: 
+w2v metrics: 
+hitrate@5=0.179750, mrr@5=0.102582, 
+hitrate@10=0.254350, mrr@10=0.112533, 
+hitrate@20=0.329350, mrr@20=0.117754, 
+hitrate@40=0.408950, mrr@40=0.120562, 
+hitrate@50=0.440650, mrr@50=0.121267
+
+2026-04-23 01:30:41,057 - /workspace/MyCode/recall.py[line:299] - INFO: 融合召回开始，mode=valid, channels=['w2v', 'itemcf', 'binetwork'], weights={'w2v': 0.1, 'itemcf': 1.6, 'binetwork': 2.0}, norm_method=zscore, recall_num=200, fill_missing_score=0.0
+2026-04-23 01:30:41,242 - /workspace/MyCode/recall.py[line:204] - INFO: 加载通道 w2v: shape=(1000000, 7), weight=0.1, norm_method=zscore
+2026-04-23 01:30:41,862 - /workspace/MyCode/recall.py[line:204] - INFO: 加载通道 itemcf: shape=(3477700, 7), weight=1.6, norm_method=zscore
+2026-04-23 01:30:42,416 - /workspace/MyCode/recall.py[line:204] - INFO: 加载通道 binetwork: shape=(2843458, 7), weight=2.0, norm_method=zscore
+2026-04-23 01:30:54,188 - /workspace/MyCode/recall.py[line:324] - DEBUG: df_data shape: (3903334, 7)
+2026-04-23 01:30:54,195 - /workspace/MyCode/recall.py[line:325] - DEBUG: df_data.head():
+   user_id  article_id  label      pred  score_w2v  score_itemcf  score_binetwork
+0        5      156279    0.0  3.650920   0.865733      0.998235         0.983586
+1        5       50644    0.0  3.648995   0.887525      0.976781         0.998697
+2        5       36162    0.0  3.623871   0.905381      0.961281         0.997642
+3        5      211455    0.0  3.513374   0.284925      0.994150         0.947121
+4        5      224730    0.0  3.497776   0.914306      0.981547         0.917935
+2026-04-23 01:30:54,196 - /workspace/MyCode/recall.py[line:330] - INFO: 计算融合召回指标
+2026-04-23 01:30:59,099 - /workspace/MyCode/recall.py[line:270] - DEBUG: 
+fusion metrics: 
+hitrate@5=0.403200, mrr@5=0.241859, 
+hitrate@10=0.525950, mrr@10=0.258279, 
+hitrate@20=0.622400, mrr@20=0.265117, 
+hitrate@40=0.695500, mrr@40=0.267720, 
+hitrate@50=0.716150, mrr@50=0.268180
+
+2026-04-23 01:30:59,180 - /workspace/MyCode/recall.py[line:335] - INFO: 融合召回结果已保存: ../user_data/data/offline/recall_fusion.pkl
+2026-04-23 01:30:59,746 - /workspace/MyCode/rank_feature.py[line:718] - INFO: 排序特征 mode:valid
+2026-04-23 01:31:00,723 - /workspace/MyCode/rank_feature.py[line:270] - DEBUG: df_feature.shape:(3903334, 11)
+2026-04-23 01:31:20,125 - /workspace/MyCode/rank_feature.py[line:566] - INFO: 启用sim channels:{'w2v', 'binetwork', 'itemcf'}
+2026-04-23 01:31:30,546 - /workspace/MyCode/rank_feature.py[line:603] - INFO: itemcf特征完成
+2026-04-23 01:31:36,402 - /workspace/MyCode/rank_feature.py[line:626] - INFO: binetwork特征完成
+2026-04-23 01:31:58,056 - /workspace/MyCode/rank_feature.py[line:696] - INFO: w2v特征完成
+2026-04-23 01:31:58,480 - /workspace/MyCode/rank_feature.py[line:781] - INFO: 特征文件已保存:../user_data/data/offline/feature.pkl
